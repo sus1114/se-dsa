@@ -1,0 +1,92 @@
+import java.util.*;
+
+public class TextEditorUndoRedo {
+    // Stack to store previous states (for undo)
+    private Stack<String> undoStack = new Stack<>();
+
+    // Stack to store undone states (for redo)
+    private Stack<String> redoStack = new Stack<>();
+
+    // Current text of the document
+    private String document = "";
+
+    // ----- Make a Change -----
+    public void makeChange(String newText) {
+        undoStack.push(document); // Save current state for undo
+        document = newText;       // Update document
+        redoStack.clear();        // Once a new change is made, redo history is cleared
+        System.out.println("Change made: " + document);
+    }
+
+    // ----- Undo Last Change -----
+    public void undo() {
+        if (!undoStack.isEmpty()) {
+            redoStack.push(document);   // Save current state for redo
+            document = undoStack.pop(); // Restore previous state
+            System.out.println("Undo performed.");
+        } else {
+            System.out.println("No more actions to undo!");
+        }
+    }
+
+    // ----- Redo Last Undone Change -----
+    public void redo() {
+        if (!redoStack.isEmpty()) {
+            undoStack.push(document);   // Save current state for undo
+            document = redoStack.pop(); // Restore redone state
+            System.out.println("Redo performed.");
+        } else {
+            System.out.println("No more actions to redo!");
+        }
+    }
+
+    // ----- Display Current Document -----
+    public void display() {
+        System.out.println("Current Document: \"" + document + "\"");
+    }
+
+    // ----- Main Method -----
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        TextEditorUndoRedo editor = new TextEditorUndoRedo();
+
+        while (true) {
+            System.out.println("\n--- Text Editor ---");
+            System.out.println("1. Make a Change");
+            System.out.println("2. Undo");
+            System.out.println("3. Redo");
+            System.out.println("4. Display Document");
+            System.out.println("5. Exit");
+            System.out.print("Enter your choice: ");
+            int choice = sc.nextInt();
+            sc.nextLine(); // consume newline
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter new text: ");
+                    String newText = sc.nextLine();
+                    editor.makeChange(newText);
+                    break;
+
+                case 2:
+                    editor.undo();
+                    break;
+
+                case 3:
+                    editor.redo();
+                    break;
+
+                case 4:
+                    editor.display();
+                    break;
+
+                case 5:
+                    System.out.println("Exiting editor...");
+                    return;
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+        }
+    }
+}

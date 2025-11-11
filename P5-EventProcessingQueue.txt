@@ -1,0 +1,94 @@
+import java.util.LinkedList;
+import java.util.Queue;
+import java.util.Scanner;
+
+public class RealTimeEventProcessing {
+
+    // Queue to store events
+    private Queue<String> eventQueue;
+
+    // Constructor
+    public RealTimeEventProcessing() {
+        eventQueue = new LinkedList<>();
+    }
+
+    // Add a new event
+    public void addEvent(String event) {
+        eventQueue.add(event);
+        System.out.println("Event added: " + event);
+    }
+
+    // Process next event (FIFO)
+    public void processNextEvent() {
+        if (eventQueue.isEmpty()) {
+            System.out.println("No events to process!");
+        } else {
+            String event = eventQueue.poll(); // removes the first event
+            System.out.println("Processing event: " + event);
+        }
+    }
+
+    // Display all pending events
+    public void displayPendingEvents() {
+        if (eventQueue.isEmpty()) {
+            System.out.println("No pending events.");
+        } else {
+            System.out.println("Pending Events: " + eventQueue);
+        }
+    }
+
+    // Cancel a specific event (if not processed yet)
+    public void cancelEvent(String event) {
+        if (eventQueue.remove(event)) {
+            System.out.println("Event canceled: " + event);
+        } else {
+            System.out.println("Event not found or already processed.");
+        }
+    }
+
+    // Main method to simulate real-time system
+    public static void main(String[] args) {
+        RealTimeEventProcessing system = new RealTimeEventProcessing();
+        Scanner sc = new Scanner(System.in);
+        int choice;
+
+        do {
+            System.out.println("\n--- Real-Time Event Processing System ---");
+            System.out.println("1. Add Event");
+            System.out.println("2. Process Next Event");
+            System.out.println("3. Display Pending Events");
+            System.out.println("4. Cancel an Event");
+            System.out.println("5. Exit");
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+            sc.nextLine(); // consume newline
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter event name: ");
+                    String event = sc.nextLine();
+                    system.addEvent(event);
+                    break;
+                case 2:
+                    system.processNextEvent();
+                    break;
+                case 3:
+                    system.displayPendingEvents();
+                    break;
+                case 4:
+                    System.out.print("Enter event name to cancel: ");
+                    String cancelEvent = sc.nextLine();
+                    system.cancelEvent(cancelEvent);
+                    break;
+                case 5:
+                    System.out.println("Exiting system...");
+                    break;
+                default:
+                    System.out.println("Invalid choice! Try again.");
+            }
+
+        } while (choice != 5);
+
+        sc.close();
+    }
+}

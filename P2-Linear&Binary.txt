@@ -1,0 +1,67 @@
+import java.util.Arrays;
+import java.util.Scanner;
+
+public class CustomerSearch {
+
+    // ----- Linear Search Method -----
+    public static boolean linearSearch(int[] accounts, int key) {
+        for (int i = 0; i < accounts.length; i++) {
+            if (accounts[i] == key) {
+                return true; // Found
+            }
+        }
+        return false; // Not found
+    }
+
+    // ----- Binary Search Method -----
+    public static boolean binarySearch(int[] accounts, int key) {
+        int low = 0;
+        int high = accounts.length - 1;
+
+        while (low <= high) {
+            int mid = (low + high) / 2;
+
+            if (accounts[mid] == key) {
+                return true; // Found
+            } else if (accounts[mid] < key) {
+                low = mid + 1; // Search right half
+            } else {
+                high = mid - 1; // Search left half
+            }
+        }
+        return false; // Not found
+    }
+
+    // ----- Main Method -----
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Input customer account IDs
+        System.out.print("Enter number of customer accounts: ");
+        int n = sc.nextInt();
+
+        int[] customerIDs = new int[n];
+        System.out.println("Enter customer account IDs:");
+        for (int i = 0; i < n; i++) {
+            customerIDs[i] = sc.nextInt();
+        }
+
+        System.out.print("Enter Customer ID to search: ");
+        int searchID = sc.nextInt();
+
+        // ---- Linear Search ----
+        boolean foundLinear = linearSearch(customerIDs, searchID);
+        if (foundLinear)
+            System.out.println("Customer ID found using Linear Search!");
+        else
+            System.out.println("Customer ID not found using Linear Search.");
+
+        // ---- Binary Search ----
+        Arrays.sort(customerIDs); // Binary search needs sorted data
+        boolean foundBinary = binarySearch(customerIDs, searchID);
+        if (foundBinary)
+            System.out.println("Customer ID found using Binary Search!");
+        else
+            System.out.println("Customer ID not found using Binary Search.");
+    }
+}

@@ -1,0 +1,113 @@
+import java.util.LinkedList;
+
+class HashTable {
+    // Node class to store key-value pairs
+    class Node {
+        int key;
+        String value;
+
+        Node(int key, String value) {
+            this.key = key;
+            this.value = value;
+        }
+    }
+
+    // Hash table size
+    private final int SIZE = 10;
+    private LinkedList<Node>[] table;
+
+    // Constructor to initialize table
+    public HashTable() {
+        table = new LinkedList[SIZE];
+        for (int i = 0; i < SIZE; i++) {
+            table[i] = new LinkedList<>();
+        }
+    }
+
+    // Hash function (Division method)
+    private int hashFunction(int key) {
+        return key % SIZE;
+    }
+
+    // Insert key-value pair
+    public void insert(int key, String value) {
+        int index = hashFunction(key);
+        for (Node node : table[index]) {
+            if (node.key == key) {
+                node.value = value; // Update existing key
+                System.out.println("Updated key " + key + " with value " + value);
+                return;
+            }
+        }
+        table[index].add(new Node(key, value));
+        System.out.println("Inserted (" + key + ", " + value + ") at index " + index);
+    }
+
+    // Search for a key
+    public String search(int key) {
+        int index = hashFunction(key);
+        for (Node node : table[index]) {
+            if (node.key == key) {
+                return node.value;
+            }
+        }
+        return null; // Not found
+    }
+
+    // Delete a key-value pair
+    public void delete(int key) {
+        int index = hashFunction(key);
+        Node toRemove = null;
+        for (Node node : table[index]) {
+            if (node.key == key) {
+                toRemove = node;
+                break;
+            }
+        }
+        if (toRemove != null) {
+            table[index].remove(toRemove);
+            System.out.println("Deleted key: " + key);
+        } else {
+            System.out.println("Key " + key + " not found!");
+        }
+    }
+
+    // Display entire hash table
+    public void display() {
+        System.out.println("\nHash Table:");
+        for (int i = 0; i < SIZE; i++) {
+            System.out.print(i + ": ");
+            for (Node node : table[i]) {
+                System.out.print(" -> (" + node.key + ", " + node.value + ")");
+            }
+            System.out.println();
+        }
+    }
+}
+
+// Main class to test Hash Table
+public class HashTableDemo {
+    public static void main(String[] args) {
+        HashTable hashTable = new HashTable();
+
+        // Insert some key-value pairs
+        hashTable.insert(10, "Apple");
+        hashTable.insert(20, "Banana");
+        hashTable.insert(25, "Cherry");  // Will go to index 5
+        hashTable.insert(30, "Mango");   // Collision at index 0 with 10, 20
+
+        // Display hash table
+        hashTable.display();
+
+        // Search for keys
+        System.out.println("\nSearch key 25: " + hashTable.search(25));
+        System.out.println("Search key 15: " + hashTable.search(15));
+
+        // Delete keys
+        hashTable.delete(25);
+        hashTable.delete(40); // Not present
+
+        // Display after deletion
+        hashTable.display();
+    }
+}

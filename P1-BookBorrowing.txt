@@ -1,0 +1,58 @@
+from statistics import mode
+
+# Sample data: {member_name: number_of_books_borrowed}
+borrow_records = {
+    "Alice": 3,
+    "Bob": 0,
+    "Charlie": 5,
+    "David": 2,
+    "Eva": 0,
+    "Frank": 5,
+    "Grace": 4
+}
+
+# Function 1: Compute average number of books borrowed
+def compute_average(records):
+    total_books = sum(records.values())
+    num_members = len(records)
+    average = total_books / num_members
+    return average
+
+# Function 2: Find book with highest and lowest borrowings
+def find_highest_lowest(records):
+    highest = max(records.values())
+    lowest = min(records.values())
+    return highest, lowest
+
+# Function 3: Count members who have not borrowed any books
+def count_zero_borrowers(records):
+    count = sum(1 for x in records.values() if x == 0)
+    return count
+
+# Function 4: Find the most frequently borrowed book count (Mode)
+def find_mode(records):
+    borrow_counts = list(records.values())
+    try:
+        most_frequent = mode(borrow_counts)
+    except:
+        most_frequent = "No unique mode (tie exists)"
+    return most_frequent
+
+
+# -------------------------------
+# MAIN EXECUTION
+# -------------------------------
+print("Library Borrowing Records:\n", borrow_records)
+
+avg = compute_average(borrow_records)
+print(f"\nAverage number of books borrowed: {avg:.2f}")
+
+highest, lowest = find_highest_lowest(borrow_records)
+print(f"Highest number of borrowings: {highest}")
+print(f"Lowest number of borrowings: {lowest}")
+
+zero_borrowers = count_zero_borrowers(borrow_records)
+print(f"Number of members who borrowed 0 books: {zero_borrowers}")
+
+mode_value = find_mode(borrow_records)
+print(f"Most frequently borrowed book count (mode): {mode_value}")

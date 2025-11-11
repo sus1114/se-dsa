@@ -1,0 +1,157 @@
+import java.util.Scanner;
+
+class Node {
+    int data;
+    Node left, right;
+
+    public Node(int item) {
+        data = item;
+        left = right = null;
+    }
+}
+
+public class BinarySearchTree {
+    Node root;
+
+    // Insert a node
+    Node insert(Node root, int key) {
+        if (root == null) {
+            root = new Node(key);
+            return root;
+        }
+        if (key < root.data)
+            root.left = insert(root.left, key);
+        else if (key > root.data)
+            root.right = insert(root.right, key);
+
+        return root;
+    }
+
+    // Search a key
+    boolean search(Node root, int key) {
+        if (root == null)
+            return false;
+        if (root.data == key)
+            return true;
+        else if (key < root.data)
+            return search(root.left, key);
+        else
+            return search(root.right, key);
+    }
+
+    // Find minimum value node (used in deletion)
+    Node minValueNode(Node node) {
+        Node current = node;
+        while (current.left != null)
+            current = current.left;
+        return current;
+    }
+
+    // Delete a node
+    Node delete(Node root, int key) {
+        if (root == null)
+            return root;
+
+        if (key < root.data)
+            root.left = delete(root.left, key);
+        else if (key > root.data)
+            root.right = delete(root.right, key);
+        else {
+            // Node with one or no child
+            if (root.left == null)
+                return root.right;
+            else if (root.right == null)
+                return root.left;
+
+            // Node with two children: get inorder successor
+            root.data = minValueNode(root.right).data;
+            root.right = delete(root.right, root.data);
+        }
+        return root;
+    }
+
+    // Display (Traversal methods)
+    void inorder(Node root) {
+        if (root != null) {
+            inorder(root.left);
+            System.out.print(root.data + " ");
+        }
+    }
+
+    void preorder(Node root) {
+        if (root != null) {
+            System.out.print(root.data + " ");
+            preorder(root.left);
+            preorder(root.right);
+        }
+    }
+
+    void postorder(Node root) {
+        if (root != null) {
+            postorder(root.left);
+            postorder(root.right);
+            System.out.print(root.data + " ");
+        }
+    }
+
+    // Main method
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        BinarySearchTree bst = new BinarySearchTree();
+
+        while (true) {
+            System.out.println("\n--- Binary Search Tree Operations ---");
+            System.out.println("1. Insert");
+            System.out.println("2. Delete");
+            System.out.println("3. Search");
+            System.out.println("4. Display (Inorder, Preorder, Postorder)");
+            System.out.println("5. Exit");
+            System.out.print("Enter your choice: ");
+            int choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter value to insert: ");
+                    int val = sc.nextInt();
+                    bst.root = bst.insert(bst.root, val);
+                    System.out.println(val + " inserted successfully!");
+                    break;
+
+                case 2:
+                    System.out.print("Enter value to delete: ");
+                    int del = sc.nextInt();
+                    bst.root = bst.delete(bst.root, del);
+                    System.out.println(del + " deleted (if existed).");
+                    break;
+
+                case 3:
+                    System.out.print("Enter value to search: ");
+                    int key = sc.nextInt();
+                    boolean found = bst.search(bst.root, key);
+                    if (found)
+                        System.out.println(key + " found in the BST.");
+                    else
+                        System.out.println(key + " not found.");
+                    break;
+
+                case 4:
+                    System.out.println("Inorder (sorted): ");
+                    bst.inorder(bst.root);
+                    System.out.println("\nPreorder: ");
+                    bst.preorder(bst.root);
+                    System.out.println("\nPostorder: ");
+                    bst.postorder(bst.root);
+                    System.out.println();
+                    break;
+
+                case 5:
+                    System.out.println("Exiting program...");
+                    sc.close();
+                    return;
+
+                default:
+                    System.out.println("Invalid choice! Try again.");
+            }
+        }
+    }
+}
